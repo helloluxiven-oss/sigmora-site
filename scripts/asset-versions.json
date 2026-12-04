@@ -1,11 +1,23 @@
 {
   "style.css": {
-    "v": 9,
-    "sha256": "85e29f6757fb72fcb64fefcaca5a4b6c209da8387a3f88557c46e94d108df38a"
+    "v": 10,
+    "sha256": "84954599eed8259498c81ee08d9901a5a29e55c462f3d85e118b8f0a491436d6"
   },
   "cta.js": {
     "v": 5,
     "sha256": "385d6a2729b522c5cbc62c3a430d74d77069b3e646bad2c267bfd6f272ed0386"
+  },
+  "ap-demo.mp4": {
+    "v": 1,
+    "sha256": "25ac5dc1583be569e0b3fa04b8ab8c6fbfa5c93978d0d8523798e1ca7f73c074"
+  },
+  "ap-demo.webm": {
+    "v": 1,
+    "sha256": "a89027facba6a13ac2a919accd9b07267204d1a61d22061963f708aecd9df8ee"
+  },
+  "ap-demo-poster.jpg": {
+    "v": 1,
+    "sha256": "92c96fe41bb15763f814c7e9e86de32347a841be26992792bb2f32f069a2b627"
   },
   "og.jpg": {
     "v": 1,
@@ -20,19 +32,23 @@
     "sha256": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7"
   },
   "shot-canvas.jpg": {
-    "v": 1,
-    "sha256": "421c8e99a9762e985c33d75c68b6a7b5f33e1341b82c2c1d9e4017b4bc97e2fd"
+    "v": 2,
+    "sha256": "07f1533a92d9864653b1703fed47e0b75df4648b471a962fd98829f3554d72ec"
   },
   "shot-departments.jpg": {
-    "v": 1,
-    "sha256": "d392d6d18fb821d6f7e86b24f5e66ab9aca1950ae76aec3358cecf1e3372af2f"
+    "v": 2,
+    "sha256": "264a00545d5a6c04b3e242cbe94f98006854dcd59d88a4ee688dbdfd2d9fc091"
   },
   "shot-workflows.jpg": {
-    "v": 1,
-    "sha256": "377c10b22732aac90ce6877477421ba2f6656995b525178811123e74a25f2584"
+    "v": 2,
+    "sha256": "2d869fecf21fceb318855da12b3d889b8f176274a648d2a30d0e8868d9f225b0"
   },
   "shot-knowledge.jpg": {
     "v": 1,
     "sha256": "48e83792489c80fe4ab23ae374e77d2f3901cd900f72703460bbc28336618be5"
+  },
+  "founder.jpg": {
+    "v": 1,
+    "sha256": "6388647982736cf22d7b6d958fdf92ffed97ece87e5142c684b25081ab3a2fec"
   }
 }

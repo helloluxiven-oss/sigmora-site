@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <!-- /assets/* is served immutable for a year (vercel.json). Bump ?v= on every change
      and update scripts/asset-versions.json; `npm run check` fails until both agree. -->
-<link rel="stylesheet" href="/assets/style.css?v=9">
+<link rel="stylesheet" href="/assets/style.css?v=10">
 <link rel="modulepreload" href="/assets/three.module.min.js?v=1">
 </head>
 <body>
@@ -54,7 +54,7 @@
       </p>
       <div class="btnrow">
         <a class="btn btn-1" data-cta data-cta-subject="demo" href="#contact">Book a demo</a>
-        <a class="btn btn-2" href="#inside">See inside the app</a>
+        <a class="btn btn-2" href="#film">Watch the walkthrough</a>
       </div>
       <div class="status-line" aria-label="Status">
         <span class="live">Accounts payable: pilot running</span>
@@ -64,7 +64,7 @@
     </div>
     <div class="scene-wrap">
       <div class="scene" id="scene" role="img" aria-label="The SIGMORA org in 3D: an invoice travels from Outlook to the Invoice Reader, up to the AP Employee, through the Run Auditor, and into Zoho Books. Above them sit the Finance department and the Orchestrator.">
-        <img class="scene-still" id="scene-still" src="/assets/shot-canvas.jpg?v=1" alt="" hidden>
+        <img class="scene-still" id="scene-still" src="/assets/shot-canvas.jpg?v=2" alt="" hidden>
         <span class="scene-loading" id="scene-loading">Loading the org&hellip;</span>
       </div>
       <p class="scene-cap">The AP org, live: an invoice travelling from inbox to booked bill.</p>
@@ -72,6 +72,33 @@
   </div>
 </header>
 
+
+<!-- ===== FILM ===== -->
+<section class="film-sec" id="film">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Walkthrough</p>
+      <h2>Ninety seconds, one invoice, start to finish.</h2>
+    </div>
+    <figure class="film">
+      <div class="film-frame" id="film-frame">
+        <video id="film-video" preload="metadata" playsinline controls poster="/assets/ap-demo-poster.jpg?v=1">
+          <source src="/assets/ap-demo.webm?v=1" type="video/webm">
+          <source src="/assets/ap-demo.mp4?v=1" type="video/mp4">
+          <a href="/assets/ap-demo.mp4?v=1">Download the walkthrough</a>
+        </video>
+        <button class="film-play" id="film-play" type="button" hidden>
+          <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1l11 6-11 6z" fill="currentColor"/></svg>
+          Play walkthrough
+        </button>
+      </div>
+      <figcaption>
+        <span>The AP Employee taking an invoice from inbox to booked bill, narrated by the founder.</span>
+        <span>Recorded on a test company. All names and figures are fictional.</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
 
 <!-- ===== AP EMPLOYEE ===== -->
 <section id="ap">
@@ -174,8 +201,8 @@
 
     <div class="two">
       <figure style="margin:0">
-        <div class="shot tilt"><img src="/assets/shot-canvas.jpg?v=1" alt="The SIGMORA org canvas: an Orchestrator leading department heads, each with its own agents." loading="lazy" width="620" height="620"></div>
-        <figcaption class="shot-cap">The org canvas in the desktop app.</figcaption>
+        <div class="shot tilt"><img src="/assets/shot-canvas.jpg?v=2" alt="The SIGMORA org canvas: Orchestrator, Finance, the AP Employee and its agents, each box showing its model." loading="lazy" width="620" height="280"></div>
+        <figcaption class="shot-cap">The org canvas in the desktop app: the AP org, lit from its last test run.</figcaption>
       </figure>
       <ul class="layers">
         <li><span class="k">Orchestrator</span><span class="v">Understands what you ask and hands it to the right department.</span></li>
@@ -203,13 +230,13 @@
       <p class="sub">Not mock-ups. Pick a screen to bring it forward.</p>
     </div>
     <div class="deck" id="deck">
-      <figure class="card3d" tabindex="0"><img src="/assets/shot-departments.jpg?v=1" alt="Departments: direct the whole company through the Orchestrator, or talk to one department." loading="lazy" width="1075" height="680"><figcaption><b>Departments</b>Run the whole company, or talk to one department.</figcaption></figure>
-      <figure class="card3d" tabindex="0"><img src="/assets/shot-workflows.jpg?v=1" alt="Workflows: describe a workflow in plain English and see the plan before anything is saved." loading="lazy" width="880" height="700"><figcaption><b>Workflows</b>Describe the job in plain English, see the plan first.</figcaption></figure>
+      <figure class="card3d" tabindex="0"><img src="/assets/shot-departments.jpg?v=2" alt="Departments: Finance with its AP Employee, the AP team lit from its last run, and a read-only chat with the department." loading="lazy" width="1365" height="592"><figcaption><b>Departments</b>Who works where, what each one did on the last run, and a chat with the department.</figcaption></figure>
+      <figure class="card3d" tabindex="0"><img src="/assets/shot-workflows.jpg?v=2" alt="The Invoice to bill workflow on its canvas: lanes for Systems, Finance and Oversight, with every step from invoice arrives to create the bill." loading="lazy" width="1523" height="512"><figcaption><b>Invoice to bill</b>The AP workflow on its canvas, step by step, lane by lane.</figcaption></figure>
       <figure class="card3d" tabindex="0"><img src="/assets/shot-knowledge.jpg?v=1" alt="Knowledge: the local vault of files your agents read, shown as a topology graph." loading="lazy" width="985" height="710"><figcaption><b>Knowledge</b>Your local files, mapped. Nothing leaves the machine.</figcaption></figure>
     </div>
     <div class="deck-tabs" id="deck-tabs" role="tablist" aria-label="App screens">
       <button type="button" role="tab" data-i="0">Departments</button>
-      <button type="button" role="tab" data-i="1">Workflows</button>
+      <button type="button" role="tab" data-i="1">Invoice to bill</button>
       <button type="button" role="tab" data-i="2">Knowledge</button>
     </div>
   </div>
@@ -307,7 +334,8 @@
 <!-- ===== FOUNDER ===== -->
 <section id="founder">
   <div class="wrap founder">
-    <div>
+    <div class="founder-id">
+      <img class="founder-thumb" src="/assets/founder.jpg?v=1" alt="Kartikay Khandelwal" width="800" height="1000" loading="lazy">
       <p class="eyebrow">Who builds it</p>
       <h2>Kartikay Khandelwal</h2>
       <p class="note" style="margin-top:8px">Founder &amp; CEO, SIGMORA</p>
@@ -356,7 +384,7 @@
 <script src="/assets/cta.js?v=5"></script>
 <script type="module" src="/assets/hero3d.js?v=1"></script>
 <script>
-/* Connectors, mobile menu and the screens deck. Additive only:
+/* Connectors, mobile menu, the film's play button and the screens deck. Additive only:
    with scripting off the page still reads in full and the video keeps
    its native controls. */
 (function () {
@@ -382,6 +410,16 @@
   }
 
   // The screens deck: one card forward, the others turned away to either side.
+  var v = document.getElementById('film-video'), fp = document.getElementById('film-play'), ff = document.getElementById('film-frame');
+  if (v && fp && ff) {
+    v.removeAttribute('controls'); fp.hidden = false;
+    fp.addEventListener('click', function () {
+      v.setAttribute('controls', ''); ff.classList.add('playing');
+      var r = v.play(); if (r && r.catch) r.catch(function () {});
+    });
+    v.addEventListener('play', function () { ff.classList.add('playing'); v.setAttribute('controls', ''); });
+  }
+
   var deck = document.getElementById('deck'), tabs = document.getElementById('deck-tabs');
   if (deck && tabs) {
     var cards = deck.querySelectorAll('.card3d'), btns = tabs.querySelectorAll('button');

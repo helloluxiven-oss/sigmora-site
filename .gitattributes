@@ -1,0 +1,9 @@
+# check-claims hashes the bytes of every versioned asset. Git on Windows rewrites
+# line endings on checkout (core.autocrlf), which changes those bytes and makes
+# `npm run check` fail on a Windows machine while passing on Vercel's Linux
+# build. Pin text files to LF everywhere so the hashes are the same on both.
+* text=auto eol=lf
+*.jpg binary
+*.png binary
+*.mp4 binary
+*.webm binary
