@@ -20,6 +20,7 @@
   };
 
   var SUBJECTS = {
+    demo: 'SIGMORA — book a demo',
     access: 'SIGMORA — early access',
     hello: 'SIGMORA — hello',
     partner: 'SIGMORA — design partner',
@@ -27,13 +28,14 @@
   // WhatsApp opens with the message already typed, so the first move is sending
   // it rather than composing it. Plain sentences: this is a prefill, not a pitch.
   var WA_TEXT = {
+    demo: 'Hi — I saw the SIGMORA site and would like to book a demo of the AP Employee.',
     access: 'Hi — I saw the SIGMORA site and would like an early look.',
     hello: 'Hi — I saw the SIGMORA site and wanted to get in touch.',
     partner: 'Hi — I read the design partner section on the SIGMORA site and would like to talk.',
   };
 
   var each = function (sel, fn) { Array.prototype.forEach.call(document.querySelectorAll(sel), fn); };
-  var subjectOf = function (a) { return a.getAttribute('data-cta-subject') || 'access'; };
+  var subjectOf = function (a) { return a.getAttribute('data-cta-subject') || 'demo'; };
 
   // mailto:
   each('[data-cta]', function (a) {

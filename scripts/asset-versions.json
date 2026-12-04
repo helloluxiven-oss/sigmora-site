@@ -1,22 +1,38 @@
 {
   "style.css": {
-    "v": 8,
-    "sha256": "59c1334d0861ab572efd0d237f15077beadef000c6d971ceb4ae89503e695bd0"
+    "v": 9,
+    "sha256": "85e29f6757fb72fcb64fefcaca5a4b6c209da8387a3f88557c46e94d108df38a"
   },
   "cta.js": {
-    "v": 4,
-    "sha256": "953a9818fb8448869552438d061a5e0c546bb74b176832327fdd87fcffe8a5d9"
+    "v": 5,
+    "sha256": "385d6a2729b522c5cbc62c3a430d74d77069b3e646bad2c267bfd6f272ed0386"
   },
-  "demo.mp4": {
+  "og.jpg": {
     "v": 1,
-    "sha256": "51b99641c3ad50400ff1d83a12cdf17b1032f557d0a8d2b21d7240971329f279"
+    "sha256": "6e505a1a97e40ba5e1c7f4a6d1ba0df3bab71a8b5e3dc074a60713c5f84b3228"
   },
-  "demo-poster.jpg": {
+  "hero3d.js": {
     "v": 1,
-    "sha256": "4b4ddd0677e91835b3c8098f65236a55b5ea7525c44629adddf5ef9f1ab5db37"
+    "sha256": "3406029f9af4a4d9d6a6efd6f0f2ca47fe96cb3677b407d242851c4aa45a1d6d"
   },
-  "demo.webm": {
+  "three.module.min.js": {
     "v": 1,
-    "sha256": "6a9f989410373fb2e62961cb1efc1925f4adcaa7483dc1bf01fa5c3858f995b3"
+    "sha256": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7"
+  },
+  "shot-canvas.jpg": {
+    "v": 1,
+    "sha256": "421c8e99a9762e985c33d75c68b6a7b5f33e1341b82c2c1d9e4017b4bc97e2fd"
+  },
+  "shot-departments.jpg": {
+    "v": 1,
+    "sha256": "d392d6d18fb821d6f7e86b24f5e66ab9aca1950ae76aec3358cecf1e3372af2f"
+  },
+  "shot-workflows.jpg": {
+    "v": 1,
+    "sha256": "377c10b22732aac90ce6877477421ba2f6656995b525178811123e74a25f2584"
+  },
+  "shot-knowledge.jpg": {
+    "v": 1,
+    "sha256": "48e83792489c80fe4ab23ae374e77d2f3901cd900f72703460bbc28336618be5"
   }
 }

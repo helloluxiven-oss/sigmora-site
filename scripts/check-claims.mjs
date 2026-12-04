@@ -130,7 +130,9 @@ const retiredNamesIn = (src) => {
 function extractCards(html) {
   const start = html.indexOf('const DATA = [');
   if (start === -1) return null;
-  const end = html.indexOf('const list=', start);
+  // The array closes on its own line. Ending on that, rather than on whatever
+  // statement happens to follow it, keeps the extractor from breaking on a rename.
+  const end = html.indexOf('\n];', start);
   if (end === -1) return null;
   const block = html.slice(start, end);
   const cards = [];
@@ -402,7 +404,7 @@ if (versions) {
 }
 
 // =========================================================================
-section(7, 'The design-partner offer carries no figure');
+section(7, 'The pilot offer carries no figure');
 
 /*
  * This section is where a number would arrive. Not maliciously — "join five
@@ -415,9 +417,9 @@ section(7, 'The design-partner offer carries no figure');
  * from assets/cta.js at runtime and is never written into the mark-up, so this
  * scan does not have to know about it — which is also why section 8 exists.
  */
-const partners = sectionById(read('index.html'), 'partners');
+const partners = sectionById(read('index.html'), 'pilot');
 if (!partners) {
-  fail('no <section id="partners"> in index.html — this check guards nothing');
+  fail('no <section id="pilot"> in index.html — this check guards nothing');
 } else {
   const found = digitsIn(partners);
   if (found.length) {
@@ -460,6 +462,30 @@ if (telDigits) {
     }
   }
   if (!stray) pass(`the number appears in no page's mark-up — ${PAGES.length} checked`);
+}
+
+// =========================================================================
+section(9, 'No approval limits or money amounts on the site');
+
+/*
+ * Approval thresholds are a control. Publishing "the AI approves bills up to X"
+ * tells anyone splitting invoices exactly where to split them. The site describes
+ * WHO approves WHAT in words; the numbers live in the client's signed policy, never
+ * here. Same for any currency amount: a figure on a public page reads as a claim
+ * or a disclosure, and this site makes neither.
+ */
+const MONEY = /\b(AED|USD|EUR|GBP|INR|Dhs?)\s?[0-9]|[0-9][0-9,.]*\s?(AED|USD|EUR|GBP|INR|Dhs?)\b|[£€₹]\s?[0-9]/i;
+if (!MONEY.test('approves bills up to AED 25,000')) fail('money detector missed an AED limit');
+else if (!MONEY.test('a limit of 300,000 AED')) fail('money detector missed a trailing-currency amount');
+else if (MONEY.test('approval limits are set by your finance team')) fail('money detector fired on clean copy');
+else {
+  let hits = 0;
+  for (const page of PAGES) {
+    const text = read(page).replace(/<[^>]*>/g, ' ');
+    const m = text.match(MONEY);
+    if (m) { hits++; fail(`${page} shows a money amount: "${m[0]}"`); }
+  }
+  if (!hits) pass(`no money amounts or approval limits on ${PAGES.length} page(s); detector proven on fixtures`);
 }
 
 // =========================================================================

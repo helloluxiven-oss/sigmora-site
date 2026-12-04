@@ -3,583 +3,333 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SIGMORA Agentic OS — a local-first AI company for your business</title>
-<meta name="description" content="A local-first desktop app that turns a plain-English description of your business into a working team of AI agents — a CEO that delegates to department heads and workers, running on your own machine.">
-<meta name="theme-color" content="#06060b">
+<title>SIGMORA — AI employees for the finance back office</title>
+<meta name="description" content="SIGMORA's AP Employee reads supplier invoices from Outlook, checks them, routes approvals and books them into Zoho Books, under rules your finance team signs. Runs on your own machine.">
+<meta name="theme-color" content="#f6f5f0">
 <link rel="icon" href="/assets/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="/assets/icon-256.png">
-<meta property="og:title" content="SIGMORA Agentic OS">
-<meta property="og:description" content="Describe your business in plain English. Get a working team of AI agents that runs it — on your own machine.">
-<meta property="og:image" content="/assets/icon-512.png">
+<meta property="og:title" content="SIGMORA — AI employees for the finance back office">
+<meta property="og:description" content="An AP Employee that reads, checks, routes and books supplier invoices, under rules your finance team signs.">
+<meta property="og:image" content="/assets/og.jpg?v=1">
 <meta property="og:type" content="website">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@1&display=swap">
-<!-- Versioned deliberately: vercel.json caches /assets/* as immutable for a year.
-     Bump ?v= on every change, AND update scripts/asset-versions.json — check-claims
-     section 6 compares the file hash to that record and fails if they disagree. -->
-<link rel="stylesheet" href="/assets/style.css?v=8">
-<!-- Marks the page as scripted before first paint, so scroll reveals can start
-     hidden. Without this line running, nothing is ever hidden. -->
-<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<!-- /assets/* is served immutable for a year (vercel.json). Bump ?v= on every change
+     and update scripts/asset-versions.json; `npm run check` fails until both agree. -->
+<link rel="stylesheet" href="/assets/style.css?v=9">
+<link rel="modulepreload" href="/assets/three.module.min.js?v=1">
 </head>
 <body>
 
-<!-- Settle lightning: slow violet-to-cyan zigzag bolts, the logo's own gradient,
-     that appear only once the reader stops scrolling down. Decorative only: hidden
-     from assistive tech, never takes a click, and not drawn at all for anyone
-     who has asked for reduced motion. -->
-<canvas class="bolts" id="bolts" aria-hidden="true"></canvas>
-
-<!-- Every CTA below carries data-cta and ships with an in-page href="#contact"
-     fallback. assets/cta.js upgrades each to the real mailto from a single CONTACT
-     constant — the address is written once, for the whole site, in that file. -->
-<nav class="nav" id="nav">
-  <a class="brand" href="/"><img src="/assets/icon-192.png" alt=""><span>SIGMORA</span></a>
-  <div class="navlinks" id="navlinks">
-    <a href="/#demo">Demo</a>
-    <a href="/#how">How it works</a>
-    <a href="/#local">Local-first</a>
-    <a href="/#partners">Design partners</a>
-    <a href="/use-cases">Use cases</a>
-    <a href="https://www.kartikaykhandewal.com/" target="_blank" rel="noopener">Founder</a>
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/icon-192.png" alt="" width="26" height="26"><span>SIGMORA</span></a>
+    <div class="navlinks" id="navlinks">
+      <a href="/#ap">AP Employee</a>
+      <a href="/#approvals">Approvals</a>
+      <a href="/#platform">Platform</a>
+      <a href="/#inside">Inside the app</a>
+      <a href="/use-cases">Use cases</a>
+      <a href="/founder">Founder</a>
+    </div>
+    <a class="btn btn-1 btn-sm cta-nav" data-cta data-cta-subject="demo" href="#contact">Book a demo</a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navlinks">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
   </div>
-  <a class="cta-sm" data-cta href="#contact">Request early access</a>
-  <button class="menu-btn" id="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navlinks">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-  </button>
 </nav>
 
-
-<!-- ===== 1. HERO ==================================================
-     Product first: the org runs in the hero rather than halfway down the page.
-     Headline and subhead compress launch-brief §1. No claim here the brief
-     does not make. -->
+<!-- ===== HERO ===== -->
 <header class="hero">
-  <div class="wrap">
-    <div class="status reveal"><span class="dot"></span>In active development — an early look, not generally available</div>
-
-    <h1 class="reveal d1">Describe your business. <span class="em">Get a team of agents that runs it.</span></h1>
-
-    <p class="lede reveal d2">
-      A <strong>local-first desktop app</strong> that turns a plain-English description of your
-      business into a working org of AI agents — a CEO that delegates to department heads and
-      workers, and hands back real reports, plans and spreadsheets. On your own machine.
-    </p>
-
-    <div class="reveal d3">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">SIGMORA Agentic OS</p>
+      <h1>AI employees for the <span class="hl">finance back office.</span></h1>
+      <p class="lede">
+        The first one works in accounts payable. It reads supplier invoices from Outlook, checks
+        them, sends each one to the right approver and books it into Zoho Books, under rules your
+        finance team writes and signs. It runs on your own machine.
+      </p>
       <div class="btnrow">
-        <a class="btn btn-1" data-cta href="#contact">Request early access <span class="arr">&rarr;</span></a>
-        <a class="btn btn-2" href="#demo">Watch the demo</a>
+        <a class="btn btn-1" data-cta data-cta-subject="demo" href="#contact">Book a demo</a>
+        <a class="btn btn-2" href="#inside">See inside the app</a>
       </div>
-      <span class="btnnote">There is no public download yet — early access starts as a conversation.</span>
+      <div class="status-line" aria-label="Status">
+        <span class="live">Accounts payable: pilot running</span>
+        <span class="test">AP chat: in testing</span>
+        <span>Next: receivables</span>
+      </div>
     </div>
-
-    <!-- ---- the org, live ----------------------------------------------
-         The markup is the finished tree; the script only ADDS the run, and plays
-         it once when the console scrolls into view. Reduced motion jumps to the
-         end state. With scripting off, the finished tree simply stands.
-
-         TWO LAYOUTS, ONE STATE MACHINE. An SVG scales uniformly, so on a phone
-         the wide tree would render its labels at a few pixels. The stacked
-         drawing renders near 1:1 below 820px; the wide one is hidden there. The
-         script writes to EVERY match by data-node / data-edge, so the hidden
-         layout is always already in the right state. -->
-    <div class="console reveal">
-      <div class="console-bar">
-        <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
-        <span class="console-title">SIGMORA — Launch plan</span>
-        <span class="console-mode">Running locally</span>
+    <div class="scene-wrap">
+      <div class="scene" id="scene" role="img" aria-label="The SIGMORA org in 3D: an invoice travels from Outlook to the Invoice Reader, up to the AP Employee, through the Run Auditor, and into Zoho Books. Above them sit the Finance department and the Orchestrator.">
+        <img class="scene-still" id="scene-still" src="/assets/shot-canvas.jpg?v=1" alt="" hidden>
+        <span class="scene-loading" id="scene-loading">Loading the org&hellip;</span>
       </div>
-      <!-- The instruction is launch-brief §7's verified end-to-end run, quoted. -->
-      <div class="prompt">
-        <span class="prompt-tag">You</span>
-        <span>Draft a plan to launch a new product next month — have marketing, sales, and finance each contribute.<span class="caret" aria-hidden="true"></span></span>
-      </div>
-      <figure class="orgviz">
-        <svg viewBox="0 0 800 430" role="img" aria-labelledby="ovt ovd" class="orgviz-svg orgviz-wide">
-          <title id="ovt">A SIGMORA agent org</title>
-          <desc id="ovd">
-            A chief executive agent leading three department heads — Marketing, Sales and Finance.
-            Sales leads one worker, a pipeline analyst. Work is delegated down the tree and the
-            results are synthesised back into a single deliverable at the bottom.
-          </desc>
-
-          <g class="ov-edges" fill="none">
-            <path data-edge="mkt" d="M400,74 C400,120 130,112 130,158" />
-            <path data-edge="sal" d="M400,74 C400,110 400,120 400,158" />
-            <path data-edge="fin" d="M400,74 C400,120 670,112 670,158" />
-            <path data-edge="wrk" d="M400,204 C400,240 400,248 400,286" />
-          </g>
-
-          <g class="ov-node" data-node="ceo" transform="translate(325,28)">
-            <rect width="150" height="46" rx="9" />
-            <text class="ov-role" x="12" y="20">CEO</text>
-            <text class="ov-meta" x="12" y="35" data-label="ceo">lead &middot; orchestrator</text>
-          </g>
-
-          <g class="ov-node" data-node="mkt" transform="translate(55,158)">
-            <rect width="150" height="46" rx="9" />
-            <text class="ov-role" x="12" y="20">Marketing</text>
-            <text class="ov-meta" x="12" y="35" data-label="mkt">department head</text>
-          </g>
-
-          <g class="ov-node" data-node="sal" transform="translate(325,158)">
-            <rect width="150" height="46" rx="9" />
-            <text class="ov-role" x="12" y="20">Sales</text>
-            <text class="ov-meta" x="12" y="35" data-label="sal">department head</text>
-          </g>
-
-          <g class="ov-node" data-node="fin" transform="translate(595,158)">
-            <rect width="150" height="46" rx="9" />
-            <text class="ov-role" x="12" y="20">Finance</text>
-            <text class="ov-meta" x="12" y="35" data-label="fin">department head</text>
-          </g>
-
-          <g class="ov-node ov-worker" data-node="wrk" transform="translate(325,286)">
-            <rect width="150" height="46" rx="9" />
-            <text class="ov-role" x="12" y="20">Pipeline Analyst</text>
-            <text class="ov-meta" x="12" y="35" data-label="wrk">worker &middot; under Sales</text>
-          </g>
-
-          <g class="ov-node ov-deliverable" data-node="out" transform="translate(250,366)">
-            <rect width="300" height="44" rx="9" />
-            <text class="ov-role" x="16" y="19">Go-to-market plan</text>
-            <text class="ov-meta" x="16" y="34" data-label="out">one document, a section per department</text>
-          </g>
-        </svg>
-
-        <svg viewBox="0 0 300 406" role="img" aria-labelledby="ovt-t ovd-t" class="orgviz-svg orgviz-tall">
-          <title id="ovt-t">A SIGMORA agent org</title>
-          <desc id="ovd-t">
-            A chief executive agent leading three department heads — Marketing, Sales and Finance.
-            Sales leads one worker, a pipeline analyst. Work is delegated down the tree and the
-            results are synthesised back into a single deliverable at the bottom.
-          </desc>
-
-          <g class="ov-edges" fill="none">
-            <path data-edge="mkt" d="M14,54 V100 a6,6 0 0 0 6,6 H34" />
-            <path data-edge="sal" d="M20,54 V164 a6,6 0 0 0 6,6 H34" />
-            <path data-edge="fin" d="M26,54 V292 a6,6 0 0 0 6,6 H34" />
-            <path data-edge="wrk" d="M48,192 V228 a6,6 0 0 0 6,6 H60" />
-          </g>
-
-          <g class="ov-node" data-node="ceo" transform="translate(8,8)">
-            <rect width="284" height="46" rx="9" />
-            <text class="ov-role" x="12" y="20">CEO</text>
-            <text class="ov-meta" x="12" y="35" data-label="ceo">lead &middot; orchestrator</text>
-          </g>
-
-          <g class="ov-node" data-node="mkt" transform="translate(34,84)">
-            <rect width="258" height="44" rx="9" />
-            <text class="ov-role" x="12" y="19">Marketing</text>
-            <text class="ov-meta" x="12" y="34" data-label="mkt">department head</text>
-          </g>
-
-          <g class="ov-node" data-node="sal" transform="translate(34,148)">
-            <rect width="258" height="44" rx="9" />
-            <text class="ov-role" x="12" y="19">Sales</text>
-            <text class="ov-meta" x="12" y="34" data-label="sal">department head</text>
-          </g>
-
-          <g class="ov-node ov-worker" data-node="wrk" transform="translate(60,212)">
-            <rect width="232" height="44" rx="9" />
-            <text class="ov-role" x="12" y="19">Pipeline Analyst</text>
-            <text class="ov-meta" x="12" y="34" data-label="wrk">worker &middot; under Sales</text>
-          </g>
-
-          <g class="ov-node" data-node="fin" transform="translate(34,276)">
-            <rect width="258" height="44" rx="9" />
-            <text class="ov-role" x="12" y="19">Finance</text>
-            <text class="ov-meta" x="12" y="34" data-label="fin">department head</text>
-          </g>
-
-          <g class="ov-node ov-deliverable" data-node="out" transform="translate(8,352)">
-            <rect width="284" height="46" rx="9" />
-            <text class="ov-role" x="14" y="20">Go-to-market plan</text>
-            <text class="ov-meta" x="14" y="35" data-label="out">one document, a section per department</text>
-          </g>
-        </svg>
-
-        <figcaption class="orgviz-foot">
-          <button type="button" class="orgviz-btn" id="ov-run" hidden>Run it</button>
-          <p class="orgviz-status" id="ov-status" role="status" aria-live="polite">
-            One instruction, delegated to three departments and a worker, synthesised back into a
-            single deliverable.
-          </p>
-        </figcaption>
-      </figure>
-    </div>
-
-    <div class="trust reveal">
-      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Runs on your machine</span>
-      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Private mode kill-switch</span>
-      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg>You approve risky actions</span>
-      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>Full audit trail</span>
+      <p class="scene-cap">The AP org, live: an invoice travelling from inbox to booked bill.</p>
     </div>
   </div>
 </header>
 
 
-<!-- ===== 2. DEMO ================================================== -->
-<section class="band" id="demo">
+<!-- ===== AP EMPLOYEE ===== -->
+<section id="ap">
   <div class="wrap">
-    <div class="band-head center reveal">
-      <div class="eyebrow">Demo</div>
-      <h2>One instruction, <span class="em">a whole department deep.</span></h2>
-      <p>Watch a single instruction travel down the org and come back as a finished piece of work.</p>
-    </div>
-
-    <!-- The recording, self-hosted. No iframe: an embed would need frame-src in the
-         CSP and would bring third-party cookies to a page whose argument is that
-         nothing leaves your machine. No autoplay, no loop: it starts when a person
-         asks it to. -->
-    <div class="demo-frame reveal">
-      <!-- Two encodes of the same silent recording. WebM (VP9) first: smaller, and
-           what Android and desktop Chrome/Firefox play best. MP4 (H.264) second, for
-           Safari and anything that skips WebM. If a source fails to load, the
-           browser moves on to the next one; if neither plays, the link does. -->
-      <video controls playsinline preload="metadata"
-             poster="/assets/demo-poster.jpg?v=1" width="1280" height="720">
-        <source src="/assets/demo.webm?v=1" type='video/webm; codecs="vp9"'>
-        <source src="/assets/demo.mp4?v=1" type="video/mp4">
-        <a href="/assets/demo.mp4?v=1">Download the demo recording</a>
-      </video>
-      <!-- One big, obvious tap target. Phones vary in how their built-in video
-           controls respond to a first tap; this button calls play() directly, so
-           the first tap always starts the film. Revealed by script, never shown
-           when there is no script to make it work. -->
-      <button type="button" class="demo-play" id="demo-play" hidden aria-label="Play the demo">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
-      </button>
-    </div>
-
-    <!-- The recording ends by opening a generated deliverable, and a figure on
-         screen reads as a measured one unless the page says otherwise. Pixels are
-         not text; check-claims cannot read a video, so this caption stands where
-         the guard would be. -->
-    <p class="demo-cap">Recorded on a demo org with synthetic data. Any figures on screen are illustrative.</p>
-
-    <!-- launch-brief §7, quoted as the verified run it records. Per-department
-         outputs of that one run are deliberately not repeated. -->
-    <p class="demo-note reveal">
-      <b>What it shows.</b> The CEO agent reads context, then delegates to the Marketing, Sales and
-      Finance department heads — Sales in turn pulls in its own analyst — and synthesises their work
-      into one consolidated go-to-market plan, with a section per department. The delegation streams
-      live as it happens.
-    </p>
-  </div>
-</section>
-
-
-<!-- ===== 3. HOW IT WORKS ========================================== -->
-<section class="band inset" id="how">
-  <div class="wrap">
-    <div class="band-head reveal">
-      <div class="eyebrow">How it works</div>
-      <h2>A real org, <span class="em">not one long chat.</span></h2>
-      <p>
-        A loop around a single model is one improviser doing everything in prose. SIGMORA runs a
-        bounded tree of specialised agents — each with its own instructions, its own model, and only
-        the tools it was granted.
+    <div class="sec-head">
+      <p class="eyebrow">The AP Employee</p>
+      <h2>From inbox to booked bill, with every step on the record.</h2>
+      <p class="sub">
+        Supplier invoices arrive by email. The AP Employee picks them up, reads them, checks them
+        against your records and your rules, and gets them approved and booked. Anything it is not
+        sure about goes to a person, with the reason written down.
       </p>
     </div>
 
-    <div class="grid g3">
-      <!-- launch-brief, "Describe-to-build (the Business Architect)". -->
-      <div class="box step reveal">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg></div>
-        <div class="kicker">Describe</div>
-        <h3>You describe it</h3>
-        <p>
-          In plain English. It generates a complete agent org — the roles, the delegation tree,
-          starter workflows and a data plan.
-        </p>
-        <p>
-          Later, an “Improve my org” advisor reads your <strong>real run history</strong> and proposes
-          concrete changes.
-        </p>
-      </div>
-
-      <!-- launch-brief §2, "The architecture". -->
-      <div class="box step reveal d1">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-2h12v2"/></svg></div>
-        <div class="kicker">Build</div>
-        <h3>It builds the org</h3>
-        <p>
-          A <strong>tree of agent nodes</strong>: a CEO leading department heads for Marketing, Sales,
-          Finance and the rest, which in turn lead workers.
-        </p>
-        <p>
-          Each node has its own role, instructions, model, tool allowlist and direct reports. Nothing
-          is shared implicitly.
-        </p>
-      </div>
-
-      <!-- launch-brief §2 (delegation) and §3 (the model routes, code computes). -->
-      <div class="box step reveal d2">
-        <div class="ico g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4L19 6"/></svg></div>
-        <div class="kicker">Run</div>
-        <h3>They do the work</h3>
-        <p>
-          Every manager holds a <code>delegate</code> tool scoped to its <strong>direct reports
-          only</strong>. Each child runs fresh and isolated; results bubble up and the lead
-          synthesises the answer.
-        </p>
-        <p>
-          Anything carrying a number is assembled by <strong>code, not the model</strong> — totals,
-          metrics and tables are computed exactly.
-        </p>
-      </div>
+    <ol class="flow">
+      <li><span class="n">01</span><h3>Collect</h3><p>Watches the AP mailbox in Outlook with read-only access. Forwards and repeats of the same invoice are recognised.</p></li>
+      <li><span class="n">02</span><h3>Read</h3><p>The Invoice Reader pulls supplier, invoice number, dates, lines, VAT and totals out of the PDF.</p></li>
+      <li><span class="n">03</span><h3>Check</h3><p>Code, not the model, checks the arithmetic, the VAT, the purchase order and the supplier's history.</p></li>
+      <li><span class="n">04</span><h3>Route</h3><p>Each bill goes to the right approver under your approval matrix. Odd cases go to a clerk.</p></li>
+      <li><span class="n">05</span><h3>Approve</h3><p>People approve in SIGMORA. Clean, routine bills can be approved by the AP Employee under a signed policy.</p></li>
+      <li><span class="n">06</span><h3>Book</h3><p>The approved bill is created in Zoho Books. A revised invoice updates the unpaid bill instead of duplicating it.</p></li>
+    </ol>
+    <div class="flow-foot">
+      <span><b>Reads from</b> Outlook (Microsoft Graph, read-only)</span>
+      <span><b>Writes to</b> Zoho Books bills</span>
+      <span><b>Records</b> every decision, with who or what made it and why</span>
     </div>
 
-    <!-- launch-brief §2, "Safety rails built into the engine". -->
-    <div class="rails-head reveal">
-      <h3>Built with brakes.</h3>
-      <p>Autonomy you can actually leave running.</p>
-    </div>
-    <div class="grid g3">
-      <div class="box reveal">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg></div>
-        <h3>It cannot run away</h3>
-        <p>
-          Hard caps on delegation depth, agent runs, iterations, per-tool call budgets and wall-clock
-          time. The clock is shared across the whole run, so one limit winds the entire tree down.
-        </p>
+    <div class="two" style="margin-top:72px">
+      <div>
+        <p class="eyebrow">What it checks</p>
+        <h2>The checks an AP clerk does, done the same way every time.</h2>
+        <p class="sub">The model reads and explains. Every number it relies on is computed and checked in code, so a total is either right or the bill stops.</p>
       </div>
-      <div class="box reveal d1">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></div>
-        <h3>You sign off on risk</h3>
-        <p>
-          Any risky or irreversible tool is wrapped in a human approval gate. It pauses and waits for
-          you before it runs.
-        </p>
-      </div>
-      <div class="box reveal d2">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg></div>
-        <h3>Everything is on the record</h3>
-        <p>
-          A full audit trail of every start, every delegation, every tool call and every result.
-        </p>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-<!-- ===== 4. WHY LOCAL-FIRST ======================================= -->
-<section class="band" id="local">
-  <div class="wrap">
-    <div class="band-head reveal">
-      <div class="eyebrow">Why local-first</div>
-      <h2>Private mode is a switch, <span class="em">not a promise.</span></h2>
-      <p>
-        Most tools ask you to trust a policy. This is a desktop app, so what leaves your machine has
-        an answer you can enforce — not a paragraph you have to believe.
-      </p>
-    </div>
-
-    <div class="bento">
-      <!-- launch-brief §2 (kill-switch) and §4. "Private mode" is the shipped UI
-           label (apps/web/app/components/Rail.tsx in the product repo). -->
-      <div class="box reveal">
-        <div class="switch" aria-hidden="true"><span class="track"></span>Private mode<small>every agent local</small></div>
-        <h3>One toggle forces every agent local</h3>
-        <p>
-          The lead and every worker under it move onto a local model, and all cloud traffic is
-          blocked. Not a default that a per-agent override can quietly undo.
-        </p>
-        <p>
-          Cloud models are bring-your-own-key and stay inert while it is on. Local models run through
-          Ollama — no key, no account.
-        </p>
-      </div>
-
-      <!-- launch-brief §5 (Electron, Windows installer) and "Three ways to use it". -->
-      <div class="box reveal d1">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div>
-        <h3>It installs on your machine</h3>
-        <p>
-          A packaged desktop app on your own hardware, alongside a web UI and a terminal client for
-          the same engine.
-        </p>
-        <p>
-          Your knowledge base is a <strong>local Markdown vault</strong> — ordinary files in ordinary
-          folders that your agents read from and write to.
-        </p>
-      </div>
-
-      <div class="box wide reveal">
-        <h3>Connectors — off until you turn them on</h3>
-        <p class="provenance">
-          Connectors are the one surface that <em>can</em> reach outside, so they are what Private mode
-          cuts off. Each is MCP-backed: you register the server, choose which tools it grants, and
-          attach it to the agents that should hold it. This list is generated from the product's own
-          connector catalogue, so the site cannot claim an integration the app does not offer.
-        </p>
-        <div class="conns" id="conns"></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-<!-- ===== 5. USE CASES ============================================= -->
-<section class="band inset" id="use-cases">
-  <div class="wrap">
-    <div class="band-head reveal">
-      <div class="eyebrow">Use cases</div>
-      <h2>What people <span class="em">actually point it at.</span></h2>
-      <p>Departments, workflows and automations an agent org can run.</p>
-    </div>
-
-    <!-- Quoted verbatim from the DATA block in use-cases.html — the same copy the
-         claim guard already scans — rather than rewritten for this page. -->
-    <div class="grid g3">
-      <a class="pick reveal" href="/use-cases">
-        <div class="dept">Finance</div>
-        <h3>Reconcile supplier invoices against the ledger</h3>
-        <p>
-          The Finance Agent matches invoices to what was actually delivered, flags the gaps, and
-          shows its working — every figure traced to a source row.
-        </p>
-        <span class="go">Explore &rarr;</span>
-      </a>
-      <a class="pick reveal d1" href="/use-cases">
-        <div class="dept">Operations</div>
-        <h3>Route the day's jobs and chase the exceptions</h3>
-        <p>
-          Operations agents watch the queue, escalate what's stuck, and post a single shift summary
-          to Slack instead of a stream of separate pings.
-        </p>
-        <span class="go">Explore &rarr;</span>
-      </a>
-      <a class="pick reveal d2" href="/use-cases">
-        <div class="dept">Sales</div>
-        <h3>Account research before every call</h3>
-        <p>
-          The Research Agent reads your vault, the account's recent mail and the notes in Sheets,
-          then returns a one-page brief on what changed and where you fit.
-        </p>
-        <span class="go">Explore &rarr;</span>
-      </a>
-    </div>
-
-    <!-- The count is checked against the DATA array in use-cases.html by
-         scripts/check-claims.mjs section 0; the build fails if they disagree. -->
-    <a class="morelink" href="/use-cases">See all 16 use cases <span>&rarr;</span></a>
-  </div>
-</section>
-
-
-<!-- ===== 6. DESIGN PARTNERS =======================================
-     HOUSE RULE, ENFORCED: no digits anywhere in this section. A count of
-     partners, a timeline, a price or a response time would each need a source.
-     scripts/check-claims.mjs section 7 scans the whole section and fails on any
-     digit — which is why the icons in here carry no numeric geometry and the
-     phone number arrives from assets/cta.js at runtime. -->
-<section class="band" id="partners">
-  <div class="wrap dp">
-    <div class="reveal">
-      <div class="band-head">
-        <div class="eyebrow">Design partners</div>
-        <h2>Run it on your own work, <span class="em">while it is still being built.</span></h2>
-        <p>
-          There is no installer to download, so the honest version of “try it” is this: a small number
-          of businesses run SIGMORA on their real workflows, and what they run into decides what gets
-          built next.
-        </p>
-      </div>
-
-      <p class="dp-fit">
-        <b>Who it suits.</b> Businesses with repetitive back-office work — finance ops, vendor
-        management, reporting — where the same job comes round every week and somebody senior is
-        still doing it by hand.
-      </p>
-
-      <!-- Three equal ways in, all upgraded from assets/cta.js, each with an
-           in-page fallback and a readable label. -->
-      <div class="dp-start">
-        <p>This starts as a conversation, not a signup. Whichever is easiest:</p>
-        <div class="dp-links">
-          <a class="dp-link" data-cta data-cta-subject="partner" data-cta-addr href="#contact">Email</a>
-          <a class="dp-link" data-wa data-cta-subject="partner" href="#contact">WhatsApp</a>
-          <a class="dp-link" data-tel data-tel-show href="#contact">Phone</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="reveal d1">
-      <ul class="dp-list">
-        <li><span class="tick">✓</span><div><b>Your org, designed with you</b><span>Not a template with your name on it. We go through how the business actually works — who decides what, which jobs repeat — and build the delegation tree around that.</span></div></li>
-        <li><span class="tick">✓</span><div><b>Your connectors, wired up</b><span>The MCP servers you already use, registered and tested against your own data rather than a demo set. Each one off until you turn it on.</span></div></li>
-        <li><span class="tick">✓</span><div><b>Your first workflows, built alongside you</b><span>The jobs that come round every week, running end to end, with you watching them run and saying where they are wrong.</span></div></li>
-        <li><span class="tick">✓</span><div><b>A direct line to the person building it</b><span>No ticket queue in between. What you hit goes on the list, and you see it turn up in a build rather than in a roadmap.</span></div></li>
+      <ul class="checks">
+        <li><i>a</i><div><b>Duplicates and forwards</b><span>The same invoice sent twice, or forwarded by a colleague, is caught before it becomes a second bill.</span></div></li>
+        <li><i>b</i><div><b>Arithmetic and VAT</b><span>Line totals, VAT and the invoice total are recalculated. A mismatch stops the bill.</span></div></li>
+        <li><i>c</i><div><b>Purchase order match</b><span>Bills with a PO are matched to it. Bills without one follow the stricter no-PO path.</span></div></li>
+        <li><i>d</i><div><b>Unusual amounts</b><span>A bill far above what this supplier normally sends is held for a person.</span></div></li>
+        <li><i>e</i><div><b>Bank detail changes</b><span>An invoice with new bank details is never processed automatically. It goes to the AP Manager and a callback to the supplier.</span></div></li>
+        <li><i>f</i><div><b>Revised invoices</b><span>A corrected invoice replaces the original, and only updates a bill that has not been paid.</span></div></li>
       </ul>
-
-      <!-- What is not on offer, stated in the same voice as what is. -->
-      <div class="dp-sub">What you don't get</div>
-      <dl class="nc-list">
-        <div class="nc">
-          <dt>An SLA or a support guarantee</dt>
-          <dd>This is <b>a product under construction</b>. When something breaks there is no queue to escalate to — only the person who wrote it.</dd>
-        </div>
-        <div class="nc">
-          <dt>Settled pricing</dt>
-          <dd><b>Nothing is being sold here.</b> What this costs, if anything, is a conversation for when there is something to install.</dd>
-        </div>
-        <div class="nc">
-          <dt>A stable product underneath you</dt>
-          <dd>Interfaces, defaults and whole features <b>will change while you are using it</b>. You get to shape them, and you carry the churn.</dd>
-        </div>
-      </dl>
     </div>
   </div>
 </section>
 
-
-<!-- ===== 7. CLOSING CTA =========================================== -->
-<section class="final" id="contact">
+<!-- ===== APPROVALS ===== -->
+<section id="approvals">
   <div class="wrap">
-    <div class="final-panel reveal">
-      <h2>Put an agent org <span class="em">to work on your business.</span></h2>
-      <p>
-        Built solo, against real work rather than a demo dataset. There is no installer to hand you
-        today — if it looks like it would fit what you do, say hello and I'll get in touch when there
-        is something to install.
+    <div class="sec-head">
+      <p class="eyebrow">Approvals</p>
+      <h2>Your approval matrix, enforced. The AI only takes the routine.</h2>
+      <p class="sub">
+        Your finance team sets the limits and signs the policy. The AP Employee can approve only
+        what that policy allows, and every approval records which policy version and which rules it
+        relied on. New companies start in shadow mode: the AI proposes, people decide, until the
+        record shows it can be trusted with more.
       </p>
-      <div class="btnrow">
-        <a class="btn btn-1" data-cta href="#contact">Request early access <span class="arr">&rarr;</span></a>
-        <a class="btn btn-2" href="/use-cases">Browse the use cases</a>
-      </div>
-      <a class="cta-addr" data-cta data-cta-addr href="#contact"></a>
-      <!-- The founder, linked. The closing paragraph is first person, so the name is
-           the accountability; the link is where a visitor goes to find out who that is. -->
-      <div class="sig">
-        <a class="sig-name" href="https://www.kartikaykhandewal.com/" target="_blank" rel="noopener">Kartikay Khandelwal</a>
-        <span class="sig-role">Founder &amp; CEO</span>
-        <a class="sig-link" href="https://www.kartikaykhandewal.com/" target="_blank" rel="noopener">Meet the founder <span aria-hidden="true">&#8599;</span><span class="sr">(opens in a new tab)</span></a>
+    </div>
+
+    <table class="table">
+      <thead><tr><th scope="col">The bill</th><th scope="col">Who approves it</th></tr></thead>
+      <tbody>
+        <tr><td>Clean, routine, within the limits of the signed AI policy</td><td><span class="who">AP Employee</span><span class="tag ai">AI</span><br>Recorded with the policy version and the reasons.</td></tr>
+        <tr><td>Above the AI policy's limits</td><td><span class="who">AP Manager</span><span class="tag p">Person</span></td></tr>
+        <tr><td>The highest-value bills</td><td><span class="who">CFO</span><span class="tag p">Person</span></td></tr>
+        <tr><td>Supplier's bank details have changed</td><td><span class="who">AP Manager, after a callback to the supplier</span><span class="tag p">Person</span><br>Never the AI, whatever the amount.</td></tr>
+        <tr><td>Something the checks cannot decide</td><td><span class="who">AP Clerk</span><span class="tag p">Person</span><br>With the reason it was sent to them.</td></tr>
+      </tbody>
+    </table>
+    <p class="note" style="margin-top:14px">A daily ceiling caps what the AI can approve in total. The limits themselves are not published here on purpose: approval thresholds are a control, and controls are not advertised.</p>
+
+    <div style="margin-top:72px">
+      <p class="eyebrow">Hard limits</p>
+      <h2 style="margin-bottom:28px">What it will never do.</h2>
+      <div class="never">
+        <div><b>Pay a bill</b><span>Payments stay with your team and your bank.</span></div>
+        <div><b>Void or delete a bill</b><span>It creates and updates bills. It does not remove them.</span></div>
+        <div><b>Change bank details</b><span>Supplier bank records are not something it can edit.</span></div>
+        <div><b>Approve a bank change</b><span>Always a person, always with a callback.</span></div>
+        <div><b>Approve a CFO-level bill</b><span>The top of the matrix stays human.</span></div>
+        <div><b>Act off the record</b><span>Every read, check, decision and write is logged.</span></div>
       </div>
     </div>
   </div>
 </section>
 
+<!-- ===== PLATFORM ===== -->
+<section id="platform">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">The platform underneath</p>
+      <h2>An org chart of agents, not one long chat.</h2>
+      <p class="sub">
+        SIGMORA is built like a company. An Orchestrator sits at the top, departments under it, and
+        AI employees inside each department. Each AI employee owns its workflow and a small team of
+        agents. You see all of it on one canvas, and you can talk to any of them.
+      </p>
+    </div>
 
-<footer>
-  <div class="wrap foot">
-    <span>SIGMORA Agentic OS</span>
-    <span>Local-first &middot; Auditable &middot; Privacy by design</span>
-    <span><a href="https://www.kartikaykhandewal.com/" target="_blank" rel="noopener">Kartikay Khandelwal &middot; Founder &amp; CEO</a></span>
-    <span class="sp"><a href="/use-cases">Use cases</a></span>
-    <span><a data-cta data-cta-subject="hello" href="#contact">Contact</a></span>
-    <span><a data-wa data-cta-subject="hello" href="#contact">WhatsApp</a></span>
+    <div class="two">
+      <figure style="margin:0">
+        <div class="shot tilt"><img src="/assets/shot-canvas.jpg?v=1" alt="The SIGMORA org canvas: an Orchestrator leading department heads, each with its own agents." loading="lazy" width="620" height="620"></div>
+        <figcaption class="shot-cap">The org canvas in the desktop app.</figcaption>
+      </figure>
+      <ul class="layers">
+        <li><span class="k">Orchestrator</span><span class="v">Understands what you ask and hands it to the right department.</span></li>
+        <li><span class="k">Departments</span><span class="v">Finance, People, Systems, Oversight. Add your own.</span></li>
+        <li><span class="k">AI employees</span><span class="v">The AP Employee today. Each one owns a workflow, its rules and its agents.</span></li>
+        <li><span class="k">Agents</span><span class="v">Invoice Reader, Exceptions Analyst, Run Auditor and others, each with one job.</span></li>
+        <li><span class="k">Models</span><span class="v">Every box can run its own model, or inherit the one above it. Change it from the canvas.</span></li>
+      </ul>
+    </div>
+
+    <div class="grid3">
+      <div><h3>Code does the money</h3><p>Totals, VAT, limits and routing are computed in code. The model reads documents, makes judgement calls and explains them in plain language.</p></div>
+      <div><h3>Brakes built in</h3><p>Caps on how far work can be delegated, how long a run can take and how many calls a tool can make. Risky actions wait for a person.</p></div>
+      <div><h3>A record you can audit</h3><p>Every run, delegation, tool call and decision is logged, including whether a person or the AI policy made it.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== INSIDE THE APP ===== -->
+<section id="inside" class="inside">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Inside the app</p>
+      <h2>Real screens from the desktop app.</h2>
+      <p class="sub">Not mock-ups. Pick a screen to bring it forward.</p>
+    </div>
+    <div class="deck" id="deck">
+      <figure class="card3d" tabindex="0"><img src="/assets/shot-departments.jpg?v=1" alt="Departments: direct the whole company through the Orchestrator, or talk to one department." loading="lazy" width="1075" height="680"><figcaption><b>Departments</b>Run the whole company, or talk to one department.</figcaption></figure>
+      <figure class="card3d" tabindex="0"><img src="/assets/shot-workflows.jpg?v=1" alt="Workflows: describe a workflow in plain English and see the plan before anything is saved." loading="lazy" width="880" height="700"><figcaption><b>Workflows</b>Describe the job in plain English, see the plan first.</figcaption></figure>
+      <figure class="card3d" tabindex="0"><img src="/assets/shot-knowledge.jpg?v=1" alt="Knowledge: the local vault of files your agents read, shown as a topology graph." loading="lazy" width="985" height="710"><figcaption><b>Knowledge</b>Your local files, mapped. Nothing leaves the machine.</figcaption></figure>
+    </div>
+    <div class="deck-tabs" id="deck-tabs" role="tablist" aria-label="App screens">
+      <button type="button" role="tab" data-i="0">Departments</button>
+      <button type="button" role="tab" data-i="1">Workflows</button>
+      <button type="button" role="tab" data-i="2">Knowledge</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DATA ===== -->
+<section id="data">
+  <div class="wrap">
+    <div class="two">
+      <div>
+        <p class="eyebrow">Your data</p>
+        <h2>It runs on your machine. Private mode is a switch.</h2>
+        <p class="sub">
+          SIGMORA is a desktop app installed on your own hardware. Your invoices, records and
+          run history stay there. Turn on private mode and every agent moves to a local model,
+          with all cloud traffic blocked.
+        </p>
+      </div>
+      <ul class="layers">
+        <li><span class="k">Install</span><span class="v">Desktop app on your machine, set up with you for the pilot.</span></li>
+        <li><span class="k">Cloud models</span><span class="v">Bring your own key (Kimi, Claude). Off when private mode is on.</span></li>
+        <li><span class="k">Local models</span><span class="v">Through Ollama. No key, no account.</span></li>
+        <li><span class="k">Mailbox</span><span class="v">Read-only. SIGMORA does not send email from your account.</span></li>
+        <li><span class="k">Knowledge</span><span class="v">A local folder of ordinary files that your agents read and write.</span></li>
+      </ul>
+    </div>
+
+    <div style="margin-top:56px">
+      <p class="eyebrow">Connectors</p>
+      <p class="sub" style="margin-top:0">Every connector is off until you turn it on, and each agent only gets the tools you give it. This list comes from the product's own connector catalogue.</p>
+      <div class="conns" id="conns"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHAT'S BUILT ===== -->
+<section id="status">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Where it stands</p>
+      <h2>What is running, what is built, what is next.</h2>
+      <p class="sub">Labelled plainly, so you know which parts you would be using and which you would be waiting for.</p>
+    </div>
+    <div class="board">
+      <div class="col">
+        <h3><span class="dot d-live"></span>Pilot running</h3>
+        <ul>
+          <li><b>Supplier invoice to Zoho bill</b><span>Outlook in, checked, approved, booked.</span></li>
+          <li><b>Approvals under a signed AI policy</b><span>Routine bills approved by the AP Employee, on the record.</span></li>
+          <li><b>Bank-change stop</b><span>New bank details always go to a person.</span></li>
+        </ul>
+      </div>
+      <div class="col">
+        <h3><span class="dot d-test"></span>Built, being tested</h3>
+        <ul>
+          <li><b>Ask the AP Employee</b><span>Plain-English answers about your bills, from your records.</span></li>
+          <li><b>One instruction, several departments</b><span>The Orchestrator splits a request and assembles the result.</span></li>
+          <li><b>Spreadsheet and document work</b><span>Reads, writes and formats Excel files and documents.</span></li>
+        </ul>
+      </div>
+      <div class="col">
+        <h3><span class="dot d-next"></span>Next</h3>
+        <ul>
+          <li><b>Expense account coding</b><span>Suggests the account for each no-PO line, a person confirms.</span></li>
+          <li><b>Teams and Slack updates</b><span>Each invoice's outcome posted where your team works.</span></li>
+          <li><b>Receivables</b><span>An AR Employee on the same canvas.</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="more"><a href="/use-cases">See all 11 use cases &rarr;</a></p>
+  </div>
+</section>
+
+<!-- ===== PILOT ===== -->
+<section id="pilot" class="pilot">
+  <div class="wrap" id="contact">
+    <p class="eyebrow">Start with one workflow</p>
+    <h2>See it on your own invoices before you decide anything.</h2>
+    <p class="sub">A pilot starts with accounts payable. It runs alongside your team, on your systems, and nothing is switched on without your sign-off.</p>
+    <ol>
+      <li><b>Map your process</b><span>Your approval matrix, your rules, your exceptions. The org is built around how you work.</span></li>
+      <li><b>Connect read-only</b><span>Your AP mailbox and your accounting system, tested on your data, not a demo set.</span></li>
+      <li><b>Run in shadow</b><span>The AP Employee proposes, your team decides, and every difference is reviewed.</span></li>
+      <li><b>Switch on what earned it</b><span>You choose which parts run on their own, and under which signed limits.</span></li>
+    </ol>
+    <div class="contact">
+      <a class="btn btn-1" data-cta data-cta-subject="demo" href="#contact">Email to book a demo</a>
+      <a class="btn btn-2" data-wa data-cta-subject="demo" href="#contact">WhatsApp</a>
+      <a class="btn btn-2" data-tel data-tel-show href="#contact">Call</a>
+    </div>
+    <p class="fine">You talk directly to the person who builds it. Problems you hit go straight onto the build list, and you see them fixed in the product.</p>
+  </div>
+</section>
+
+<!-- ===== FOUNDER ===== -->
+<section id="founder">
+  <div class="wrap founder">
+    <div>
+      <p class="eyebrow">Who builds it</p>
+      <h2>Kartikay Khandelwal</h2>
+      <p class="note" style="margin-top:8px">Founder &amp; CEO, SIGMORA</p>
+    </div>
+    <div>
+      <p>My background is accounts payable and accounting. SIGMORA started as the system I wanted on an AP desk: one that does the repetitive checking properly, and leaves the decisions that matter with people.</p>
+      <p class="links-row"><a href="/founder">Meet the founder &rarr;</a> <a href="https://www.kartikaykhandewal.com/" target="_blank" rel="noopener">Personal site (opens in a new tab)</a></p>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="sp">&copy; SIGMORA</span>
+    <a href="/">Home</a>
+    <a href="/use-cases">Use cases</a>
+    <a href="/founder">Founder</a>
+    <a data-cta data-cta-subject="hello" href="#contact">Email</a>
+    <a data-wa data-cta-subject="hello" href="#contact">WhatsApp</a>
   </div>
 </footer>
 
-
-<!-- Connector catalogue. Synced from the product source; see the _source block
-     for provenance. Do not hand-edit. -->
 <script type="application/json" id="connector-data">
 {
   "_source": {
@@ -603,431 +353,57 @@
 }
 </script>
 
-<!-- Versioned deliberately: vercel.json caches /assets/* as immutable for a year,
-     and this file holds the contact address. -->
-<script src="/assets/cta.js?v=4"></script>
-
+<script src="/assets/cta.js?v=5"></script>
+<script type="module" src="/assets/hero3d.js?v=1"></script>
 <script>
-/* The org visualisation. Vanilla, no library, no network.
-
-   Three rules it keeps:
-   - The markup is already the finished tree. This only ever ADDS the run; if it
-     never executes, the section still reads correctly.
-   - prefers-reduced-motion jumps straight to the end state. No timers start.
-   - The button is revealed here, never in markup, so scripting-off never shows a
-     control that does nothing. */
+/* Connectors, mobile menu and the screens deck. Additive only:
+   with scripting off the page still reads in full and the video keeps
+   its native controls. */
 (function () {
-  var fig = document.querySelector('.orgviz');
-  var btn = document.getElementById('ov-run');
-  var status = document.getElementById('ov-status');
-  if (!fig || !btn || !status) return;
-
-  // There are two drawings of the same org — a wide one and a stacked one for
-  // phones — and exactly one of them is on screen at a time. Every helper below
-  // writes to ALL matches rather than to the visible one. That keeps the state
-  // machine single: one sequence, one set of labels, no branch that only holds
-  // true on the layout that happened to get tested. It also means the off-screen
-  // drawing is already correct the moment a resize or rotation swaps them in.
-  var all = function (sel) { return fig.querySelectorAll(sel); };
-  var nodes = function (n) { return all('[data-node="' + n + '"]'); };
-  var edges = function (e) { return all('[data-edge="' + e + '"]'); };
-  var label = function (n, t) {
-    all('[data-label="' + n + '"]').forEach(function (el) { el.textContent = t; });
-  };
-
-  var REST = { ceo: 'lead · orchestrator', mkt: 'department head', sal: 'department head',
-               fin: 'department head', wrk: 'worker · under Sales',
-               out: 'one document, a section per department' };
-  var RESTING = status.textContent;
-
-  // The finished state, as data. Used by the reduced-motion path and the last step
-  // alike, so the two can never drift apart.
-  var DONE = { ceo: 'synthesised the final answer', mkt: 'positioning drafted',
-               sal: 'forecast and targets', fin: 'cost model', wrk: 'pipeline forecast',
-               out: 'assembled from every department' };
-
-  var timers = [];
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  function setState(n, s) {
-    nodes(n).forEach(function (g) {
-      if (s) g.setAttribute('data-state', s); else g.removeAttribute('data-state');
+  var el = document.getElementById('connector-data'), host = document.getElementById('conns');
+  if (el && host) {
+    JSON.parse(el.textContent).connectors.forEach(function (c) {
+      var d = document.createElement('div'); d.className = 'conn';
+      var b = document.createElement('b'); b.textContent = c.label;
+      var s = document.createElement('span'); s.textContent = c.blurb;
+      d.appendChild(b); d.appendChild(s); host.appendChild(d);
     });
   }
-  function show(n) { nodes(n).forEach(function (g) { g.setAttribute('data-shown', '1'); }); }
-  function edgeClass(e, c) {
-    edges(e).forEach(function (p) { p.setAttribute('class', c || ''); });
-  }
 
-  function reset() {
-    timers.forEach(clearTimeout); timers = [];
-    ['ceo', 'mkt', 'sal', 'fin', 'wrk', 'out'].forEach(function (n) { setState(n, null); label(n, REST[n]); });
-    ['mkt', 'sal', 'fin', 'wrk'].forEach(function (e) { edgeClass(e, ''); });
-    fig.querySelectorAll('[data-shown]').forEach(function (g) { g.removeAttribute('data-shown'); });
-    status.textContent = RESTING;
-    btn.textContent = 'Run it';
-    btn.disabled = false;
-  }
-
-  function finish() {
-    ['ceo', 'mkt', 'sal', 'fin', 'wrk', 'out'].forEach(function (n) { setState(n, 'done'); label(n, DONE[n]); });
-    ['mkt', 'sal', 'fin', 'wrk'].forEach(function (e) { edgeClass(e, 'settled'); });
-    show('wrk'); show('out');
-    status.textContent = 'Done. Every department reported back, and the lead synthesised one deliverable.';
-    btn.textContent = 'Run it again';
-    btn.disabled = false;
-  }
-
-  // [delay, work] — one list so the sequence reads in order.
-  var SCRIPT = [
-    [0, function () {
-      status.textContent = 'The CEO agent delegates to its direct reports.';
-      setState('ceo', 'active'); label('ceo', 'delegating to direct reports');
-      ['mkt', 'sal', 'fin'].forEach(function (e) { edgeClass(e, 'flow'); });
-    }],
-    [1100, function () {
-      ['mkt', 'sal', 'fin'].forEach(function (n) { setState(n, 'active'); label(n, 'working'); });
-      status.textContent = 'Marketing, Sales and Finance each run with their own instructions, model and tools.';
-    }],
-    [2100, function () {
-      show('wrk'); setState('wrk', 'active'); edgeClass('wrk', 'flow');
-      label('wrk', 'spawned by Sales');
-      status.textContent = 'Sales delegates further — a fresh, isolated run for its own worker.';
-    }],
-    [3300, function () { setState('mkt', 'done'); label('mkt', DONE.mkt); edgeClass('mkt', 'settled'); }],
-    [3900, function () {
-      setState('wrk', 'done'); label('wrk', DONE.wrk); edgeClass('wrk', 'settled');
-      status.textContent = 'Results bubble back up the tree as each agent finishes.';
-    }],
-    [4500, function () { setState('sal', 'done'); label('sal', DONE.sal); edgeClass('sal', 'settled'); }],
-    [5100, function () { setState('fin', 'done'); label('fin', DONE.fin); edgeClass('fin', 'settled'); }],
-    [6000, function () {
-      setState('ceo', 'done'); label('ceo', DONE.ceo);
-      show('out'); setState('out', 'done'); label('out', DONE.out);
-    }],
-    [6600, finish],
-  ];
-
-  function run() {
-    reset();
-    fig.setAttribute('data-armed', '1');
-    if (reduce) { finish(); return; }   // end state, no timers
-    btn.disabled = true;
-    btn.textContent = 'Running…';
-    SCRIPT.forEach(function (step) { timers.push(setTimeout(step[1], step[0])); });
-  }
-
-  btn.addEventListener('click', run);
-
-  // Play once, the first time the console is mostly on screen. A reader who asked
-  // for less motion gets the finished tree and the button, nothing plays by itself.
-  if (!reduce && 'IntersectionObserver' in window) {
-    var auto = new IntersectionObserver(function (entries) {
-      if (entries[0].isIntersecting) { auto.disconnect(); setTimeout(run, 500); }
-    }, { threshold: 0.55 });
-    auto.observe(fig);
-  }
-
-  btn.hidden = false;   // only now is there something for it to do
-})();
-</script>
-
-<script>
-/* Connectors: rendered from the JSON above. textContent only, so a blurb can
-   never inject markup. The monogram is the label's first letter — no logos,
-   which would imply a first-party integration the product does not ship. */
-(function () {
-  var el = document.getElementById('connector-data');
-  var host = document.getElementById('conns');
-  if (!el || !host) return;
-  var data = JSON.parse(el.textContent);
-  data.connectors.forEach(function (c) {
-    var node = document.createElement('div');
-    node.className = 'conn';
-    node.innerHTML = '<i aria-hidden="true"></i><div><b></b><span></span></div>';
-    node.querySelector('i').textContent = c.label.charAt(0);
-    node.querySelector('b').textContent = c.label;
-    node.querySelector('span').textContent = c.blurb;
-    host.appendChild(node);
-  });
-})();
-</script>
-
-<script>
-/* Page chrome: nav state, mobile menu, scroll reveals. All additive. */
-(function () {
-  var nav = document.getElementById('nav');
-  var btn = document.getElementById('menu-btn');
-
-  // Hairline under the nav once the page has moved.
-  var onScroll = function () { nav.classList.toggle('scrolled', window.scrollY > 8); };
-  onScroll();
-  window.addEventListener('scroll', onScroll, { passive: true });
-
-  // Mobile menu: a disclosure, closed by picking a link or pressing Escape.
-  btn.addEventListener('click', function () {
-    var open = nav.classList.toggle('open');
-    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-  });
-  nav.querySelectorAll('.navlinks a').forEach(function (a) {
-    a.addEventListener('click', function () { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); });
-  });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && nav.classList.contains('open')) { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); btn.focus(); }
-  });
-
-  var reveals = document.querySelectorAll('.reveal');
-  if (!('IntersectionObserver' in window)) {
-    reveals.forEach(function (el) { el.classList.add('in'); });
-    return;
-  }
-
-  // Reveal once, a little before the element is fully on screen.
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  var btn = document.getElementById('menu-btn'), links = document.getElementById('navlinks');
+  if (btn && links) {
+    btn.addEventListener('click', function () {
+      var open = links.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
-  }, { rootMargin: '0px 0px -8% 0px' });
-  reveals.forEach(function (el) { io.observe(el); });
-
-  // Highlight the nav link for the section being read.
-  var links = {};
-  nav.querySelectorAll('.navlinks a[href^="/#"]').forEach(function (a) { links[a.getAttribute('href').slice(2)] = a; });
-  var spy = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      var a = links[e.target.id];
-      if (a) a.classList.toggle('on', e.isIntersecting);
+    links.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A') { links.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }
     });
-  }, { rootMargin: '-45% 0px -50% 0px' });
-  Object.keys(links).forEach(function (id) { var s = document.getElementById(id); if (s) spy.observe(s); });
-})();
-</script>
-
-<script>
-/* Demo play button: starts the film on the first tap, then gets out of the way.
-   Native controls stay on the video for pausing and seeking. */
-(function () {
-  var btn = document.getElementById('demo-play');
-  var v = document.querySelector('.demo-frame video');
-  if (!btn || !v) return;
-  var sync = function () { btn.hidden = !v.paused; };
-  btn.addEventListener('click', function () {
-    var go = v.play();
-    if (go && go.catch) go.catch(function () { btn.hidden = false; });
-  });
-  v.addEventListener('play', sync);
-  v.addEventListener('pause', sync);
-  v.addEventListener('ended', sync);
-  sync();
-})();
-</script>
-
-<script>
-/* Settle lightning.
-
-   What it does: nothing while the reader is scrolling. When they stop, a slow
-   violet-to-cyan zigzag bolt (the logo's own gradient) crawls down the screen as a
-   bright head with a fading tail, then fades. Nothing flickers or strobes.
-   Start scrolling again and any bolt on screen eases out, so it never moves
-   under the reader's eye.
-
-   What it refuses to do:
-   - run for prefers-reduced-motion (no canvas work at all);
-   - fight the copy: bolts that start over the text column are drawn at a
-     fraction of the strength of those in the margins;
-   - burn a frame when nothing is moving: the loop stops when the last bolt dies. */
-(function () {
-  var cv = document.getElementById('bolts');
-  if (!cv || !cv.getContext) return;
-  var mq = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
-  if (mq && mq.matches) { cv.remove(); return; }
-
-  var ctx = cv.getContext('2d');
-  var W = 0, H = 0, DPR = 1;
-  var VIOLET = '#a78bfa', CYAN = '#22d3ee';
-
-  function resize() {
-    DPR = Math.min(window.devicePixelRatio || 1, 2);
-    W = window.innerWidth; H = window.innerHeight;
-    cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
-    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-  }
-  resize();
-  window.addEventListener('resize', resize);
-
-  var small = function () { return W < 820; };
-  var bolts = [];
-
-  // A jagged path from above the top edge to below the bottom edge. Steps are
-  // uneven and the sideways kicks alternate, which is what reads as "electric"
-  // rather than as a wobbly line.
-  function makePath(x0) {
-    var pts = [[x0, -30]], x = x0, y = -30, dir = Math.random() < 0.5 ? -1 : 1;
-    var drift = (Math.random() - 0.5) * 0.35;
-    while (y < H + 30) {
-      y += 16 + Math.random() * 30;
-      x += dir * (8 + Math.random() * 26) + drift * 20;
-      dir = -dir;
-      if (Math.random() < 0.18) dir = -dir;       // occasional double kick
-      pts.push([x, y]);
-    }
-    // cumulative lengths, so the head can be placed by distance travelled
-    var len = [0];
-    for (var i = 1; i < pts.length; i++) {
-      var dx = pts[i][0] - pts[i - 1][0], dy = pts[i][1] - pts[i - 1][1];
-      len.push(len[i - 1] + Math.sqrt(dx * dx + dy * dy));
-    }
-    return { pts: pts, len: len, total: len[len.length - 1] };
   }
 
-  // Start points lean toward the margins, where they cost the copy nothing.
-  function pickX() {
-    var col = Math.min(1180, W) / 2, mid = W / 2;
-    if (!small() && Math.random() < 0.7) {
-      var left = Math.random() < 0.5;
-      var gutter = Math.max(W * 0.22, mid - col + 60);
-      return left ? Math.random() * gutter : W - Math.random() * gutter;
-    }
-    return 20 + Math.random() * (W - 40);
-  }
-
-  function spawn() {
-    if (bolts.length >= (small() ? 3 : 6)) return;
-    var x = pickX();
-    var inText = Math.abs(x - W / 2) < Math.min(560, W / 2 - 40);
-    var path = makePath(x);
-    // a branch off a random joint, short and fainter
-    var branch = null;
-    if (Math.random() < 0.55) {
-      var j = 2 + Math.floor(Math.random() * Math.max(1, path.pts.length / 2));
-      var bp = path.pts[Math.min(j, path.pts.length - 1)];
-      var b = [[bp[0], bp[1]]], bx = bp[0], by = bp[1], bd = Math.random() < 0.5 ? -1 : 1;
-      for (var k = 0; k < 4 + Math.random() * 4; k++) {
-        by += 12 + Math.random() * 18; bx += bd * (10 + Math.random() * 22); bd = Math.random() < 0.7 ? bd : -bd;
-        b.push([bx, by]);
-      }
-      branch = { pts: b, at: path.len[Math.min(j, path.len.length - 1)] };
-    }
-    bolts.push({
-      path: path, branch: branch, head: 0, life: 1,
-      strength: (inText ? 0.45 : 1) * (small() ? 0.65 : 1),
-      speed: 0.85 + Math.random() * 0.3
+  // The screens deck: one card forward, the others turned away to either side.
+  var deck = document.getElementById('deck'), tabs = document.getElementById('deck-tabs');
+  if (deck && tabs) {
+    var cards = deck.querySelectorAll('.card3d'), btns = tabs.querySelectorAll('button');
+    var show = function (a) {
+      cards.forEach(function (c, i) {
+        var pos = i - a;
+        c.style.setProperty('--pos', pos);
+        c.style.setProperty('--depth', Math.abs(pos));
+        c.style.setProperty('--z', 10 - Math.abs(pos));
+        c.classList.toggle('on', pos === 0);
+      });
+      btns.forEach(function (b, i) { b.setAttribute('aria-selected', i === a ? 'true' : 'false'); });
+    };
+    cards.forEach(function (c, i) {
+      c.addEventListener('click', function () { show(i); });
+      c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(i); } });
     });
-    kick();
+    btns.forEach(function (b, i) { b.addEventListener('click', function () { show(i); }); });
+    show(1);
   }
 
-  function strokePath(pts, from, to, lenArr) {
-    ctx.beginPath();
-    var started = false;
-    for (var i = 1; i < pts.length; i++) {
-      var a = lenArr ? lenArr[i - 1] : 0, b = lenArr ? lenArr[i] : 0;
-      if (lenArr && (b < from || a > to)) continue;
-      var p0 = pts[i - 1], p1 = pts[i];
-      var t0 = lenArr ? Math.max(0, (from - a) / (b - a || 1)) : 0;
-      var t1 = lenArr ? Math.min(1, (to - a) / (b - a || 1)) : 1;
-      var x0 = p0[0] + (p1[0] - p0[0]) * t0, y0 = p0[1] + (p1[1] - p0[1]) * t0;
-      var x1 = p0[0] + (p1[0] - p0[0]) * t1, y1 = p0[1] + (p1[1] - p0[1]) * t1;
-      if (!started) { ctx.moveTo(x0, y0); started = true; }
-      ctx.lineTo(x1, y1);
-    }
-    ctx.stroke();
-  }
-
-  function paint(pts, from, to, lenArr, alpha, width) {
-    var g = ctx.createLinearGradient(0, 0, 0, H);
-    g.addColorStop(0, VIOLET); g.addColorStop(1, CYAN);
-    var core = ctx.createLinearGradient(0, 0, 0, H);
-    core.addColorStop(0, '#ede9fe'); core.addColorStop(1, '#cffafe');
-    ctx.lineJoin = 'miter'; ctx.lineCap = 'round';
-    // wide colour halo: this is what makes it read as the logo's violet and cyan
-    ctx.globalAlpha = alpha * 0.35;
-    ctx.strokeStyle = g; ctx.lineWidth = width * 7;
-    ctx.shadowColor = VIOLET; ctx.shadowBlur = 28;
-    strokePath(pts, from, to, lenArr);
-    // tighter coloured sheath
-    ctx.globalAlpha = alpha * 0.8;
-    ctx.lineWidth = width * 2.6; ctx.shadowColor = CYAN; ctx.shadowBlur = 12;
-    strokePath(pts, from, to, lenArr);
-    // hot, nearly white core, tinted along the same gradient
-    ctx.shadowBlur = 0;
-    ctx.globalAlpha = alpha;
-    ctx.strokeStyle = core; ctx.lineWidth = width;
-    strokePath(pts, from, to, lenArr);
-  }
-
-  var running = false, last = 0;
-
-  // The demo video is a hole in the canvas: no bolt is ever drawn over it, with a
-  // small margin so the glow cannot bleed onto the frame either. A see-through
-  // layer composited over <video> is exactly what some mobile browsers mishandle.
-  var demo = document.querySelector('.demo-frame');
-  var film = demo && demo.querySelector('video');
-  function clipOutDemo() {
-    if (!demo) return;
-    var r = demo.getBoundingClientRect();
-    if (r.bottom < 0 || r.top > H) return;
-    ctx.beginPath();
-    ctx.rect(0, 0, W, H);
-    ctx.rect(r.left - 24, r.top - 24, r.width + 48, r.height + 48);
-    ctx.clip('evenodd');
-  }
-  var filmPlaying = function () { return film && !film.paused && !film.ended; };
-
-  function frame(t) {
-    var dt = Math.min(48, t - (last || t)); last = t;
-    ctx.clearRect(0, 0, W, H);
-    ctx.save();
-    clipOutDemo();
-    for (var i = bolts.length - 1; i >= 0; i--) {
-      var b = bolts[i], P = b.path;
-      b.head += 0.22 * dt * b.speed;
-      if (b.fading) b.life -= dt / 350;              // reader is scrolling: ease out of the way
-      else if (b.head > P.total) b.life -= dt / 800;
-      if (b.life <= 0) { bolts.splice(i, 1); continue; }
-
-      var tail = Math.min(P.total, H * 0.45);
-      var s = b.strength * b.life;
-      // the crawling head and its tail, drawn in slices so the tail fades out
-      var slices = 6;
-      for (var k = 0; k < slices; k++) {
-        var to = b.head - (tail / slices) * k, from = to - tail / slices;
-        if (to <= 0) break;
-        paint(P.pts, Math.max(0, from), Math.min(P.total, to), P.len, s * (1 - k / slices) * 0.9, k === 0 ? 2.4 : 1.6);
-      }
-      if (b.branch && b.head > b.branch.at && b.head < b.branch.at + H * 0.6) {
-        paint(b.branch.pts, 0, 0, null, s * 0.3, 1);
-      }
-    }
-    ctx.restore();
-    ctx.globalAlpha = 1;
-    if (bolts.length) requestAnimationFrame(frame);
-    else { running = false; last = 0; ctx.clearRect(0, 0, W, H); }
-  }
-
-  function kick() { if (!running) { running = true; requestAnimationFrame(frame); } }
-
-  // Scrolling clears the stage; settling after a scroll down lights it.
-  var lastY = window.scrollY, startY = lastY, settle = null, moving = false;
-  window.addEventListener('scroll', function () {
-    if (!moving) {
-      moving = true; startY = lastY;
-      bolts.forEach(function (b) { b.fading = true; });
-    }
-    lastY = window.scrollY;
-    clearTimeout(settle);
-    settle = setTimeout(function () {
-      moving = false;
-      if (lastY - startY > 40 && !filmPlaying()) {   // only after a scroll DOWN, never mid-video
-        spawn();
-        if (!small()) setTimeout(function () { if (!moving && !filmPlaying()) spawn(); }, 450);
-      }
-    }, 220);
-  }, { passive: true });
-
-  // Pressing play clears the stage: whatever is on screen eases out.
-  if (film) film.addEventListener('play', function () { bolts.forEach(function (b) { b.fading = true; }); });
 })();
 </script>
-
 </body>
 </html>
