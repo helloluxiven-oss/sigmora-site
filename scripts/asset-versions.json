@@ -8,12 +8,8 @@
     "sha256": "385d6a2729b522c5cbc62c3a430d74d77069b3e646bad2c267bfd6f272ed0386"
   },
   "ap-demo.mp4": {
-    "v": 2,
-    "sha256": "d937e1aaf13e203c914f3dfde7813a3e6302a7b5b75037ec7a7a46ded4e7d838"
-  },
-  "ap-demo.webm": {
-    "v": 2,
-    "sha256": "ca40c35350bec79e0056f7cc02e2b3e27e3316bffea171cd58183ec04730d5d4"
+    "v": 3,
+    "sha256": "634e1e028c3838f7628ea3c53c1a697425bbcee1053968ed47ce585694a3611c"
   },
   "ap-demo-poster.jpg": {
     "v": 2,
