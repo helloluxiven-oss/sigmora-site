@@ -107,13 +107,13 @@ const DATA = [
           <div class="row"><span class="k">Next</span><span class="v">AP Manager, callback</span></div>`
   },
   {
-    t:"Catch duplicates, forwards and revised invoices",
-    d:"The same invoice sent twice or forwarded by a colleague does not become a second bill. A corrected invoice replaces the original and only updates a bill that has not been paid.",
+    t:"Catch duplicates and forwarded invoices",
+    d:"The same invoice sent twice or forwarded by a colleague does not become a second bill.",
     dept:"Finance", status:"live", tool:["Outlook","Zoho Books"],
     mini:`<h4>Inbox check</h4>
           <div class="row"><span class="k">Forwarded copy</span><span class="v ok">matched, skipped</span></div>
-          <div class="row"><span class="k">Revised invoice</span><span class="v ok">replaces original</span></div>
-          <div class="row"><span class="k">Bill status</span><span class="v">unpaid, updated</span></div>`
+          <div class="row"><span class="k">Sent again</span><span class="v ok">matched, skipped</span></div>
+          <div class="row"><span class="k">Second bill</span><span class="v">not created</span></div>`
   },
   {
     t:"Ask the AP Employee about your bills",
@@ -158,6 +158,15 @@ const DATA = [
           <div class="row"><span class="k">Courier charges</span><span class="v">Freight out</span></div>
           <div class="row"><span class="k">Office supplies</span><span class="v">Admin expense</span></div>
           <div class="row"><span class="k">Status</span><span class="v hold">awaiting confirm</span></div>`
+  },
+  {
+    t:"Corrected invoices",
+    d:"When a supplier sends a corrected invoice, the AP Employee matches it to the original and updates the unpaid bill after approval. If the bill is already paid, it stops for a person.",
+    dept:"Finance", status:"next", tool:["Outlook","Zoho Books"],
+    mini:`<h4>Corrected invoice</h4>
+          <div class="row"><span class="k">Original</span><span class="v">found, unpaid</span></div>
+          <div class="row"><span class="k">Change</span><span class="v hold">awaiting approval</span></div>
+          <div class="row"><span class="k">Already paid</span><span class="v stop">to a person</span></div>`
   },
   {
     t:"Invoice outcomes in Teams and Slack",

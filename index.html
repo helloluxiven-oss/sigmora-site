@@ -118,7 +118,7 @@
       <li><span class="n">03</span><h3>Check</h3><p>Code, not the model, checks the arithmetic, the VAT, the purchase order and the supplier's history.</p></li>
       <li><span class="n">04</span><h3>Route</h3><p>Each bill goes to the right approver under your approval matrix. Odd cases go to a clerk.</p></li>
       <li><span class="n">05</span><h3>Approve</h3><p>People approve in SIGMORA. Clean, routine bills can be approved by the AP Employee under a signed policy.</p></li>
-      <li><span class="n">06</span><h3>Book</h3><p>The approved bill is created in Zoho Books. A revised invoice updates the unpaid bill instead of duplicating it.</p></li>
+      <li><span class="n">06</span><h3>Book</h3><p>The approved bill is created in Zoho Books.</p></li>
     </ol>
     <div class="flow-foot">
       <span><b>Reads from</b> Outlook (Microsoft Graph, read-only)</span>
@@ -138,7 +138,6 @@
         <li><i>c</i><div><b>Purchase order match</b><span>Bills with a PO are matched to it. Bills without one follow the stricter no-PO path.</span></div></li>
         <li><i>d</i><div><b>Unusual amounts</b><span>A bill far above what this supplier normally sends is held for a person.</span></div></li>
         <li><i>e</i><div><b>Bank detail changes</b><span>An invoice with new bank details is never processed automatically. It goes to the AP Manager and a callback to the supplier.</span></div></li>
-        <li><i>f</i><div><b>Revised invoices</b><span>A corrected invoice replaces the original, and only updates a bill that has not been paid.</span></div></li>
       </ul>
     </div>
   </div>
@@ -175,7 +174,7 @@
       <h2 style="margin-bottom:28px">What it will never do.</h2>
       <div class="never">
         <div><b>Pay a bill</b><span>Payments stay with your team and your bank.</span></div>
-        <div><b>Void or delete a bill</b><span>It creates and updates bills. It does not remove them.</span></div>
+        <div><b>Void or delete a bill</b><span>It creates bills. It does not remove them.</span></div>
         <div><b>Change bank details</b><span>Supplier bank records are not something it can edit.</span></div>
         <div><b>Approve a bank change</b><span>Always a person, always with a callback.</span></div>
         <div><b>Approve a CFO-level bill</b><span>The top of the matrix stays human.</span></div>
@@ -300,12 +299,13 @@
         <h3><span class="dot d-next"></span>Next</h3>
         <ul>
           <li><b>Expense account coding</b><span>Suggests the account for each no-PO line, a person confirms.</span></li>
+          <li><b>Corrected invoices</b><span>A corrected invoice updates the unpaid bill, after approval.</span></li>
           <li><b>Teams and Slack updates</b><span>Each invoice's outcome posted where your team works.</span></li>
           <li><b>Receivables</b><span>An AR Employee on the same canvas.</span></li>
         </ul>
       </div>
     </div>
-    <p class="more"><a href="/use-cases">See all 11 use cases &rarr;</a></p>
+    <p class="more"><a href="/use-cases">See all 12 use cases &rarr;</a></p>
   </div>
 </section>
 
